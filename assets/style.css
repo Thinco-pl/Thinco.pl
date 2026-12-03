@@ -1,0 +1,117 @@
+/* Thinco – strona wizytówka. Kolory i krój pisma według materialy-thinco/identyfikacja-wizualna.md */
+:root {
+  --granat: #101C45;
+  --cynober: #FF4A1C;
+  --kosc: #F5F0E8;
+  --stal: #5B6478;
+  --tekst2: #2A3356;
+  --linia: #D9DCE3;
+  --szary-jasny: #C9CEDB;
+}
+
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--granat);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; }
+a { color: var(--granat); }
+a:hover { color: var(--cynober); }
+h1, h2, h3, p, ul { margin: 0; }
+h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 21px; font-weight: 600; line-height: 1.3; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.stack { display: flex; flex-direction: column; gap: 48px; }
+.stack-lg { display: flex; flex-direction: column; gap: 56px; }
+.dark { background: var(--granat); color: #FFFFFF; }
+.dark h2 { color: #FFFFFF; }
+.ivory { background: var(--kosc); }
+.muted { color: var(--tekst2); }
+.light { color: var(--kosc); }
+
+.section { padding: clamp(56px, 8vw, 96px) 0; }
+.section-slim { padding: clamp(48px, 6vw, 72px) 0; }
+.split { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.split-head { flex: 1 1 320px; min-width: 0; }
+.split-body { flex: 2 1 520px; min-width: 0; }
+.h-small { font-size: 26px; line-height: 1.25; }
+
+/* Nagłówek */
+.top { background: var(--granat); border-bottom: 1px solid rgba(245, 240, 232, 0.15); }
+.top-row { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.logo-link { display: block; line-height: 0; }
+.logo { height: 34px; width: auto; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500; }
+.nav a { color: var(--kosc); text-decoration: none; padding: 10px 0; }
+.nav a:hover { color: #FFFFFF; text-decoration: underline; }
+
+/* Hero */
+.hero { overflow: hidden; }
+.hero-row { display: flex; flex-wrap: wrap; align-items: stretch; }
+.hero-text {
+  flex: 1 1 520px; min-width: 0;
+  padding: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 64px) clamp(56px, 8vw, 104px) max(24px, calc(50vw - 576px));
+  display: flex; flex-direction: column; justify-content: center; gap: 28px;
+}
+.eyebrow { font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--kosc); }
+.hero h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF; }
+.lead { font-size: 19px; color: var(--kosc); max-width: 640px; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--cynober); color: var(--granat); font-weight: 600; text-decoration: none; border-radius: 4px; }
+.btn:hover { color: var(--granat); filter: brightness(1.08); }
+.link-light { display: inline-flex; align-items: center; min-height: 52px; padding: 0 8px; color: var(--kosc); font-weight: 500; }
+.link-light:hover { color: #FFFFFF; }
+.hero-photo { flex: 1 1 400px; min-width: 0; max-width: 640px; min-height: 620px; position: relative; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 72% 30%; }
+.arc { position: absolute; top: 0; bottom: 0; left: -1px; width: 26%; background: var(--granat); border-top-right-radius: 100% 100%; }
+
+/* Listy i karty */
+.lines { padding: 0; list-style: none; }
+.lines li { padding: 18px 0; border-top: 1px solid var(--linia); }
+.lines li:last-child { border-bottom: 1px solid var(--linia); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.card { background: #FFFFFF; padding: 32px; border-radius: 4px; display: flex; flex-direction: column; gap: 12px; }
+.card p { color: var(--tekst2); }
+.card-wide { margin-top: -24px; flex-direction: row; flex-wrap: wrap; gap: 12px 48px; align-items: baseline; }
+.card-wide h3 { flex: 1 1 260px; min-width: 0; }
+.card-wide p { flex: 3 1 420px; min-width: 0; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.item-title { font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+.note { background: var(--kosc); padding: 28px 32px; border-radius: 4px; display: flex; gap: 16px; align-items: flex-start; }
+.note svg { flex: none; margin-top: 7px; }
+.note strong { font-weight: 600; }
+
+/* Doświadczenie */
+.exp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+.exp-item { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(245, 240, 232, 0.35); color: var(--kosc); }
+.exp-name { font-size: 22px; font-weight: 600; color: #FFFFFF; }
+.exp-years { font-size: 15px; color: var(--szary-jasny); }
+
+/* Stopka */
+.footer { padding: clamp(56px, 8vw, 96px) 0 48px; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between; }
+.contact-head { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.contact-links { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 18px; }
+.contact-links a { color: #FFFFFF; padding: 8px 0; overflow-wrap: anywhere; }
+.contact-links a:hover { color: var(--kosc); }
+.foot-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid rgba(245, 240, 232, 0.2); }
+.logo-sm { height: 26px; width: auto; }
+.foot-meta { font-size: 14px; color: var(--szary-jasny); }
+
+/* Tablet i telefon */
+@media (max-width: 940px) {
+  .hero-photo { min-height: 440px; max-width: none; }
+  .arc { display: none; }
+}
+@media (max-width: 640px) {
+  .nav { display: none; }
+}
