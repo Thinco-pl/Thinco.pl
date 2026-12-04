@@ -112,6 +112,8 @@ h3 { font-size: 21px; font-weight: 600; line-height: 1.3; }
 .foot-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid rgba(245, 240, 232, 0.2); }
 .logo-sm { height: 26px; width: auto; }
 .foot-meta { font-size: 14px; color: var(--szary-jasny); }
+.foot-meta a { color: inherit; text-decoration: underline; }
+.foot-meta a:hover { color: #FFFFFF; }
 
 /* Tablet i telefon */
 @media (max-width: 940px) {
